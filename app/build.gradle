@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.colorweave'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.colorweave"
+        minSdk 21
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true  // 新增：启用 MultiDex 解决方法数超限
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    dependencies {
+        // 关键修改：降低依赖版本以适配compileSdk=32
+        implementation 'androidx.appcompat:appcompat:1.4.1'  // 兼容compileSdk≥21
+        implementation 'com.google.android.material:material:1.6.0'  // 兼容compileSdk≥21
+        implementation 'androidx.constraintlayout:constraintlayout:2.1.4'  // 兼容compileSdk≥16
+        testImplementation 'junit:junit:4.13.2'
+        androidTestImplementation 'androidx.test.ext:junit:1.1.5'  // 降低测试库版本
+        androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'  // 降低测试库版本
+        implementation 'com.github.bumptech.glide:glide:4.12.0'  // 降低版本提高兼容性
+        annotationProcessor 'com.github.bumptech.glide:compiler:4.12.0'  // 匹配Glide版本
+        implementation 'androidx.palette:palette:1.0.0'  // 保持原版本（兼容）
+        implementation 'com.karumi:dexter:6.2.3'  // 保持原版本（兼容）
+        implementation 'androidx.recyclerview:recyclerview:1.2.1'  // 兼容compileSdk≥16
+        implementation 'androidx.multidex:multidex:2.0.1'  // 新增：MultiDex 核心依赖
+        // 新增：Room数据库依赖（降低版本以提高兼容性）
+        implementation 'androidx.room:room-runtime:2.3.0'
+        annotationProcessor 'androidx.room:room-compiler:2.3.0'
+        implementation 'androidx.room:room-common:2.3.0'
+    }
+
+    buildToolsVersion '30.0.3'  // 调整为与 compileSdk 33 匹配的版本
+
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.appcompat:appcompat:1.4.1'
+            force 'com.google.android.material:material:1.6.0'
+            force 'androidx.constraintlayout:constraintlayout:2.1.4'
+            force 'androidx.recyclerview:recyclerview:1.2.1'
+            force 'androidx.core:core:1.7.0'  // 兼容 compileSdk≥21
+            force 'androidx.lifecycle:lifecycle-runtime:2.4.1'  // 兼容 compileSdk≥21
+        }
+    }
+}
