@@ -66,7 +66,7 @@ public class PaletteDetailActivity extends AppCompatActivity {
             try {
                 if (db == null || db.colorPaletteDao() == null) {
                     runOnUiThread(() -> {
-                        Toast.makeText(PaletteDetailActivity.this, "数据库未初始化", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(PaletteDetailActivity.this, "Database not initialized", Toast.LENGTH_SHORT).show();
                     });
                     return;
                 }
@@ -76,7 +76,7 @@ public class PaletteDetailActivity extends AppCompatActivity {
                 // 在UI线程更新视图
                 runOnUiThread(() -> {
                     if (palette == null) {
-                        Toast.makeText(PaletteDetailActivity.this, "调色板不存在", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(PaletteDetailActivity.this, "Palette does not exist", Toast.LENGTH_SHORT).show();
                         finish();
                         return;
                     }
@@ -94,7 +94,7 @@ public class PaletteDetailActivity extends AppCompatActivity {
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() -> {
-                    Toast.makeText(PaletteDetailActivity.this, "加载调色板失败：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PaletteDetailActivity.this, "Failed to load palette: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();
@@ -132,16 +132,16 @@ public class PaletteDetailActivity extends AppCompatActivity {
 
     private void showDeleteConfirmationDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("确认删除")
-                .setMessage("确定要删除这个调色板吗？此操作不可撤销。")
-                .setPositiveButton("删除", (dialog, which) -> deletePalette())
-                .setNegativeButton("取消", null)
+                .setTitle("Confirm Delete")
+        .setMessage("Are you sure you want to delete this palette? This action cannot be undone.")
+        .setPositiveButton("Delete", (dialog, which) -> deletePalette())
+        .setNegativeButton("Cancel", null)
                 .show();
     }
 
     private void deletePalette() {
         if (currentPaletteId == -1 || db == null || db.colorPaletteDao() == null) {
-            Toast.makeText(this, "删除失败：无效的调色板ID或数据库未初始化", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Delete failed: Invalid palette ID or database not initialized", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -150,14 +150,14 @@ public class PaletteDetailActivity extends AppCompatActivity {
             try {
                 db.colorPaletteDao().deletePaletteById(currentPaletteId);
                 runOnUiThread(() -> {
-                    Toast.makeText(PaletteDetailActivity.this, "调色板已成功删除", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PaletteDetailActivity.this, "Palette deleted successfully", Toast.LENGTH_SHORT).show();
                     // 删除成功后返回上一页
                     finish();
                 });
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() -> {
-                    Toast.makeText(PaletteDetailActivity.this, "删除调色板失败：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PaletteDetailActivity.this, "Failed to delete palette: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();

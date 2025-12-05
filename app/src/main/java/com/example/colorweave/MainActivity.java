@@ -111,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
             }
             if (!allGranted) {
                 // 拒绝权限时提示用户，而非直接退出
-                Toast.makeText(this, "需要权限才能使用功能", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Permissions are required to use the features", Toast.LENGTH_LONG).show();
                 // 可选：跳转到设置页引导用户开启权限
                 // startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
             } else {
@@ -148,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
                 imagePickerLauncher.launch(takePictureIntent);
             }
         } else {
-            Toast.makeText(this, "当前设备无可用相机应用", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No camera app available", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -231,7 +231,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (btnTakePhoto == null || btnPickGallery == null || btnBack == null || 
             btnSavePalette == null || btnViewHistory == null) {
-            Toast.makeText(this, "布局文件缺少按钮ID", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Layout file missing button ID", Toast.LENGTH_LONG).show();
             return;
         }
     }
@@ -256,21 +256,21 @@ public class MainActivity extends AppCompatActivity {
     // 自定义权限说明对话框（修改拒绝按钮逻辑）
     private void showPermissionRationaleDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("需要权限")
-                .setMessage("为了使用拍照和从相册选择图片功能，需要您授权访问相机和相册。")
-                .setPositiveButton("授权", (dialog, which) -> {
-                    // 用户点击授权后，调用Dexter正式请求权限（原有逻辑）
-                    requestPermissionsWithDexter();
-                })
-                .setNegativeButton("拒绝", (dialog, which) -> {
-                    // 用户拒绝时禁用功能并退出应用
-                    Toast.makeText(this, "权限未授予，功能不可用", Toast.LENGTH_SHORT).show();
-                    btnTakePhoto.setEnabled(false);
-                    btnPickGallery.setEnabled(false);
-                    finish(); // 关闭当前Activity，退出应用
-                })
-                .setCancelable(false)  // 禁止点击对话框外部关闭
-                .show();
+                .setTitle("Permission Required")
+        .setMessage("To use the camera and photo selection features, you need to grant access to the camera and photo album.")
+        .setPositiveButton("Grant", (dialog, which) -> {
+        // User clicks grant, call Dexter to request permissions (existing logic)
+        requestPermissionsWithDexter();
+        })
+        .setNegativeButton("Deny", (dialog, which) -> {
+        // User denies, disable features and exit app
+        Toast.makeText(this, "Permissions not granted, features unavailable", Toast.LENGTH_SHORT).show();
+        btnTakePhoto.setEnabled(false);
+        btnPickGallery.setEnabled(false);
+        finish(); // Close current Activity, exit app
+        })
+        .setCancelable(false)  // Disable closing dialog by clicking outside
+        .show();
     }
 
     // 使用Dexter正式请求权限（原requestPermissions方法逻辑迁移至此）
@@ -284,7 +284,7 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         if (!report.areAllPermissionsGranted()) {
-                            Toast.makeText(MainActivity.this, "权限未授予，功能不可用", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(MainActivity.this, "Permissions not granted, features unavailable", Toast.LENGTH_SHORT).show();
                             // 关键修复：明确禁用按钮（避免误启用）
                             btnTakePhoto.setEnabled(false);
                             btnPickGallery.setEnabled(false);
@@ -346,7 +346,7 @@ public class MainActivity extends AppCompatActivity {
                             showImagePreview(imageUri);
                             extractColorsFromImage(imageUri);
                         } else {
-                            Toast.makeText(this, "未选择有效图片", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, "No valid image selected", Toast.LENGTH_SHORT).show();
                         }
                     }
                 }
@@ -388,7 +388,7 @@ public class MainActivity extends AppCompatActivity {
     // 新增：显示保存调色板对话框
     private void showSavePaletteDialog() {
         if (currentColors == null || currentColors.isEmpty()) {
-            Toast.makeText(this, "没有可保存的颜色", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No colors to save", Toast.LENGTH_SHORT).show();
             return;
         }
         
@@ -396,25 +396,25 @@ public class MainActivity extends AppCompatActivity {
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_save_palette, null);
         EditText etPaletteName = dialogView.findViewById(R.id.etPaletteName);
         
-        builder.setTitle("保存调色板")
+        builder.setTitle("Save Palette")
                .setView(dialogView)
-               .setPositiveButton("保存", (dialog, which) -> {
+               .setPositiveButton("Save", (dialog, which) -> {
                    String paletteName = etPaletteName.getText().toString().trim();
                    if (paletteName.isEmpty()) {
-                       paletteName = "未命名" + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+                       paletteName = "Unnamed" + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
                    }
                    
-                   // 保存调色板（使用异步任务）
+                   // Save palette (using async task)
                    savePalette(paletteName, currentColors);
                })
-               .setNegativeButton("取消", null)
+               .setNegativeButton("Cancel", null)
                .show();
     }
     
     // 新增：异步保存调色板到数据库
     private void savePalette(String name, List<Integer> colors) {
         if (name == null || colors == null || colors.isEmpty()) {
-            Toast.makeText(this, "参数无效，无法保存", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Invalid parameters, cannot save", Toast.LENGTH_SHORT).show();
             return;
         }
         
@@ -436,18 +436,18 @@ public class MainActivity extends AppCompatActivity {
                     db.colorPaletteDao().insertPalette(palette);
                     // 在UI线程显示成功消息
                     runOnUiThread(() -> {
-                        Toast.makeText(MainActivity.this, "调色板保存成功！", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, "Palette saved successfully!", Toast.LENGTH_SHORT).show();
                     });
                 } else {
                     runOnUiThread(() -> {
-                        Toast.makeText(MainActivity.this, "数据库未初始化", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, "Database not initialized", Toast.LENGTH_SHORT).show();
                     });
                 }
             } catch (Exception e) {
                 e.printStackTrace();
                 // 在UI线程显示错误消息
                 runOnUiThread(() -> {
-                    Toast.makeText(MainActivity.this, "保存失败：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Save failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();
@@ -457,7 +457,7 @@ public class MainActivity extends AppCompatActivity {
     private void showPaletteHistory() {
         try {
             if (db == null || db.colorPaletteDao() == null) {
-                Toast.makeText(MainActivity.this, "数据库未初始化", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Database not initialized", Toast.LENGTH_SHORT).show();
                 return;
             }
             
@@ -466,14 +466,14 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(MainActivity.this, "无法打开历史记录页面", Toast.LENGTH_SHORT).show();
+            Toast.makeText(MainActivity.this, "Cannot open history page", Toast.LENGTH_SHORT).show();
         }
     }
     
     // 新增：显示选中的历史调色板
     private void showSelectedPalette(ColorPalette palette) {
         if (palette == null) {
-            Toast.makeText(this, "调色板不存在", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Palette does not exist", Toast.LENGTH_SHORT).show();
             return;
         }
         
@@ -505,7 +505,7 @@ public class MainActivity extends AppCompatActivity {
         // 可以选择性地显示调色板名称
         String paletteName = palette.getName();
         if (paletteName != null && !paletteName.isEmpty()) {
-            Toast.makeText(this, "已加载：" + paletteName, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Loaded: " + paletteName, Toast.LENGTH_SHORT).show();
         }
     }
 }

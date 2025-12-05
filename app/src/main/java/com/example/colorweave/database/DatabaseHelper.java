@@ -27,7 +27,7 @@ public class DatabaseHelper {
                         AppDatabase.class,
                         AppDatabase.DATABASE_NAME
                 )
-                // 允许主线程查询（注意：生产环境应避免）
+                // Allow main thread queries (Note: Avoid in production)
                 .allowMainThreadQueries()
                 // 使用默认的journal模式
                 .build();

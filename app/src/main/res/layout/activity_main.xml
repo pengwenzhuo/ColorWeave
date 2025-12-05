@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/background"
     tools:context=".MainActivity">
 
     <LinearLayout
@@ -11,57 +12,58 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- 返回按钮 -->
+        <!-- Back Button -->
         <Button
             android:id="@+id/btnBack"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="返回"
+            android:text="Back"
             android:layout_margin="16dp"
             android:visibility="gone"/>
 
-        <!-- 图片展示区域 -->
+        <!-- Image Preview Area -->
         <ImageView
             android:id="@+id/imagePreview"
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:scaleType="centerCrop"/>
 
-        <!-- 操作按钮 -->
+        <!-- Action Buttons -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:gravity="center"
             android:padding="16dp">
             <Button
                 android:id="@+id/btnTakePhoto"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="拍摄照片"/>
+                android:text="Take Photo"
+                android:layout_marginBottom="24dp"/>
             <Button
                 android:id="@+id/btnPickGallery"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="上传照片"
-                android:layout_marginStart="20dp"/>
+                android:text="Upload Photo"
+                android:layout_marginBottom="24dp"/>
             <Button
                 android:id="@+id/btnViewHistory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="历史记录"
-                android:layout_marginStart="20dp"/>
+                android:text="History"/>
         </LinearLayout>
         
-        <!-- 保存按钮 -->
+        <!-- Save Button -->
         <Button
             android:id="@+id/btnSavePalette"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="保存调色板"
+            android:text="Save Palette"
             android:layout_marginHorizontal="16dp"
             android:visibility="gone"/>
 
-        <!-- 色卡展示RecyclerView -->
+        <!-- Color Cards RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvColorCards"
             android:layout_width="match_parent"

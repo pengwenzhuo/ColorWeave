@@ -64,7 +64,7 @@ public class HistoryActivity extends AppCompatActivity {
             try {
                 if (db == null || db.colorPaletteDao() == null) {
                     runOnUiThread(() -> {
-                        Toast.makeText(HistoryActivity.this, "数据库未初始化", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(HistoryActivity.this, "Database not initialized", Toast.LENGTH_SHORT).show();
                     });
                     return;
                 }
@@ -74,7 +74,7 @@ public class HistoryActivity extends AppCompatActivity {
                 // 在UI线程更新列表
                 runOnUiThread(() -> {
                     if (palettes == null || palettes.isEmpty()) {
-                        Toast.makeText(HistoryActivity.this, "暂无保存的调色板", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(HistoryActivity.this, "No saved palettes yet", Toast.LENGTH_SHORT).show();
                         return;
                     }
 
@@ -85,7 +85,7 @@ public class HistoryActivity extends AppCompatActivity {
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() -> {
-                    Toast.makeText(HistoryActivity.this, "加载历史记录失败：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(HistoryActivity.this, "Failed to load history: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();
@@ -216,23 +216,23 @@ public class HistoryActivity extends AppCompatActivity {
     // 显示重命名对话框
     private void showRenameDialog(ColorPalette palette) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("重命名调色板");
+        builder.setTitle("Rename Palette");
 
         final EditText input = new EditText(this);
         input.setText(palette.getName());
         input.setSelection(input.getText().length());
         builder.setView(input);
 
-        builder.setPositiveButton("确定", (dialog, which) -> {
+        builder.setPositiveButton("OK", (dialog, which) -> {
             String newName = input.getText().toString().trim();
             if (!newName.isEmpty()) {
                 renamePalette(palette.getId(), newName);
             } else {
-                Toast.makeText(HistoryActivity.this, "名称不能为空", Toast.LENGTH_SHORT).show();
+                Toast.makeText(HistoryActivity.this, "Name cannot be empty", Toast.LENGTH_SHORT).show();
             }
         });
 
-        builder.setNegativeButton("取消", (dialog, which) -> dialog.cancel());
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
         builder.create().show();
     }
 
@@ -247,14 +247,14 @@ public class HistoryActivity extends AppCompatActivity {
                         db.colorPaletteDao().updatePalette(palette);
                         runOnUiThread(() -> {
                             loadHistoryPalettes();
-                            Toast.makeText(HistoryActivity.this, "重命名成功", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(HistoryActivity.this, "Rename successful", Toast.LENGTH_SHORT).show();
                         });
                     }
                 }
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() -> {
-                    Toast.makeText(HistoryActivity.this, "重命名失败：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(HistoryActivity.this, "Failed to rename: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();
@@ -263,12 +263,12 @@ public class HistoryActivity extends AppCompatActivity {
     // 显示删除确认对话框
     private void showDeleteConfirmationDialog(ColorPalette palette) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("确认删除")
-                .setMessage("确定要删除调色板 '" + palette.getName() + "' 吗？")
-                .setPositiveButton("删除", (dialog, which) -> {
+        builder.setTitle("Confirm Delete")
+                .setMessage("Are you sure you want to delete palette '" + palette.getName() + "'?")
+                .setPositiveButton("Delete", (dialog, which) -> {
                     deletePalette(palette.getId());
                 })
-                .setNegativeButton("取消", (dialog, which) -> {
+                .setNegativeButton("Cancel", (dialog, which) -> {
                     dialog.dismiss();
                 });
         builder.create().show();
@@ -282,13 +282,13 @@ public class HistoryActivity extends AppCompatActivity {
                     db.colorPaletteDao().deletePaletteById(paletteId);
                     runOnUiThread(() -> {
                         loadHistoryPalettes();
-                        Toast.makeText(HistoryActivity.this, "删除成功", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(HistoryActivity.this, "Deletion successful", Toast.LENGTH_SHORT).show();
                     });
                 }
             } catch (Exception e) {
                 e.printStackTrace();
                 runOnUiThread(() -> {
-                    Toast.makeText(HistoryActivity.this, "删除失败：" + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(HistoryActivity.this, "Failed to delete: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();

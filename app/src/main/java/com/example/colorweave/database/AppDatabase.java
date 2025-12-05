@@ -10,6 +10,6 @@ import com.example.colorweave.models.ColorPalette;
 public abstract class AppDatabase extends RoomDatabase {
     public abstract ColorPaletteDao colorPaletteDao();
     
-    // 数据库名称
+    // Database name
     public static final String DATABASE_NAME = "color_weave_db";
 }
